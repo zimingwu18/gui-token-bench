@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-275D9A)](CHANGELOG.md#010) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-047367)](LICENSE)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-275D9A)](CHANGELOG.md#010) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-047367)](LICENSE) [![CI](https://github.com/zimingwu18/gui-token-bench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/gui-token-bench/actions/workflows/ci.yml)
 
 GUI Token Bench 是一个离线评测工具，用来比较视觉 Token 裁剪对截图定位的影响。给定同一批截图和操作指令，它用同一个模型分别运行全量基线和裁剪方案，比较点击命中率、首 Token 延迟和显存占用。工具会保存逐样本结果和每层实际处理的序列长度，方便检查**计算省在哪一层、响应快了多少、哪些控件更容易点错**。目前支持在 ScreenSpot 上对比 ShowUI-2B 的全量推理与 FastV 式裁剪。
 
