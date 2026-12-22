@@ -4,7 +4,9 @@
 
 [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-275D9A)](CHANGELOG.md#010) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-047367)](LICENSE) [![CI](https://github.com/zimingwu18/gui-token-bench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/gui-token-bench/actions/workflows/ci.yml)
 
-GUI Token Bench is an offline evaluation tool for measuring how visual token pruning affects screenshot grounding. It runs the same model on the same screenshots and instructions with and without pruning, then compares click accuracy, time to first token, and peak GPU memory. Per-example results and per-layer sequence lengths help you see **where computation was saved, how much latency changed, and which controls became harder to click**. The current implementation benchmarks unpruned ShowUI-2B against FastV-style pruning on ScreenSpot.
+GUI Token Bench evaluates visual-token pruning for screenshot grounding in vision-language models. Given a screenshot and an instruction, ShowUI-2B predicts the target control’s coordinates. The benchmark runs each ScreenSpot example with all visual tokens and again with FastV-style pruning, then compares point-in-box hit rate, time to first token, and peak GPU memory. Per-example results and per-layer sequence lengths show how pruning affects inference and localization.
+
+The benchmark covers one predicted point per screenshot. It records coordinates without executing clicks or measuring multi-step GUI task completion.
 
 ![Recorded V100 demo. Sample 277 goes from 820 to 443 input rows at decoder layer 3. The target box and both predictions are shown alongside.](docs/assets/v100-demo.png)
 
@@ -37,7 +39,7 @@ flowchart TD
     C --> E["Pair both runs by sample"]
     D --> E
     G["ScreenSpot target boxes"] --> E
-    E --> F["Compare click hits, first-token latency, peak memory, and per-layer lengths"]
+    E --> F["Compare point-in-box hits, first-token latency, peak memory, and per-layer lengths"]
 ```
 
 1. **Compare the same screenshot twice.** Both arms use the same ShowUI-2B weights, image preprocessing, prompt and decoding settings. Execution order alternates across samples.
