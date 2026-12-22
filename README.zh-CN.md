@@ -4,7 +4,9 @@
 
 [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-275D9A)](CHANGELOG.md#010) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-047367)](LICENSE) [![CI](https://github.com/zimingwu18/gui-token-bench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/gui-token-bench/actions/workflows/ci.yml)
 
-GUI Token Bench 是一个离线评测工具，用来比较视觉 Token 裁剪对截图定位的影响。给定同一批截图和操作指令，它用同一个模型分别运行全量基线和裁剪方案，比较点击命中率、首 Token 延迟和显存占用。工具会保存逐样本结果和每层实际处理的序列长度，方便检查**计算省在哪一层、响应快了多少、哪些控件更容易点错**。目前支持在 ScreenSpot 上对比 ShowUI-2B 的全量推理与 FastV 式裁剪。
+GUI Token Bench 是一个多模态模型推理评测工具，用来衡量视觉 Token 裁剪对截图定位的影响。给 ShowUI-2B 一张截图和一条指令，模型会预测目标控件的坐标。工具在 ScreenSpot 上对每条样本分别跑全量基线和 FastV 式裁剪，比较预测点落入目标框的比例、首 Token 延迟和峰值显存，并保存逐样本结果和各层的实际序列长度。
+
+评测范围是单张截图上的目标定位。工具只记录模型预测的坐标，不执行点击，也不评估多步任务完成率。
 
 ![真实 V100 运行示例。ScreenSpot 第 277 条样本的第 3 层输入从 820 行缩到 443 行，右侧是标注框和两组输出坐标。](docs/assets/v100-demo.png)
 
@@ -37,7 +39,7 @@ flowchart TD
     C --> E["按样本配对两组结果"]
     D --> E
     G["ScreenSpot 目标框"] --> E
-    E --> F["比较点击命中率、首 Token 延迟、峰值显存和逐层长度"]
+    E --> F["比较点落框命中率、首 Token 延迟、峰值显存和逐层长度"]
 ```
 
 1. **同一截图跑两遍。** 两组共用 ShowUI-2B 权重、图像预处理、提示词和解码参数，并交替运行顺序。
@@ -54,7 +56,7 @@ flowchart TD
 | 解码器预填充 P50 | 65.1 ms | 41.7 ms |
 | 首 Token 延迟 P95 | 864.8 ms | 856.4 ms |
 | 完整响应延迟 P50 | 550.6 ms | 714.0 ms |
-| 点击命中率 | 11.87% | 13.21% |
+| 点落框命中率 | 11.87% | 13.21% |
 | 最小四分位组命中率（318 条） | 5.03% | 7.86% |
 | 无效输出率 | 77.99% | 65.33% |
 
